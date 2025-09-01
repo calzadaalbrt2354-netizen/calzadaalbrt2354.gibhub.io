@@ -1,0 +1,83 @@
+<html>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Cumpleaños con Snoopy</title>
+  <style>
+    body {
+      background: linear-gradient(to top, #ffe7d1, #fce4ec);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4081;
+      font-size: 2.5em;
+      opacity: 0;
+      animation: fadeIn 3s forwards 2s;
+    }
+
+    .snoopy {
+      width: 200px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Animación flotante */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Animación del texto */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confeti */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall 30s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagen Snoopy -->
+  <img src="https://i.pinimg.com/736x/5f/e0/9a/5fe09a87fa758d87b42d6d2e7d423c65.jpg" alt="Snoopy" class="snoopy">
+
+  <!-- Mensaje -->
+  <h1>🎂 ¡Feliz Cumpleaños Keiry! 🎉</h1>
+
+  <script>
+    // Generar confeti
+    for (let i = 0; i < 50; i++) {
+      let confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+      document.body.appendChild(confetti);
+
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+    confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    // ⭐ Cambiar la figura a estrella
+    confetti.style.clipPath = "polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)";
+  }
+  </script>
+
+</body>
+</html>
